@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yo Digit@l</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f5dc;
+}
+
+/* 🔥 TÍTULO */
+h1 {
+    text-align: center;
+    font-size: 65px;
+    font-weight: 800;
+    color: #89CFF0;
+    animation: flotar 3s infinite ease-in-out;
+}
+
+/* ANIMACIÓN */
+@keyframes flotar {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(15px); }
+    100% { transform: translateY(0); }
+}
+
+/* NAV */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 15px;
+    background-color: white;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* ANIMACIÓN NAV */
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    background: #89CFF0;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    transform: scale(1.1);
+}
+
+/* IMAGEN */
+.imagen-centro {
+    display: flex;
+    justify-content: center;
+    margin: 50px 0;
+    animation: aparecer 1.5s ease;
+}
+
+.imagen-centro img {
+    width: 320px;
+    border-radius: 20px;
+    transition: 0.5s;
+}
+
+.imagen-centro img:hover {
+    transform: scale(1.1) rotate(2deg);
+}
+
+/* CARDS */
+.secciones {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 150px;
+    height: 100px;
+    background: white;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    color: black;
+    animation: aparecer 1s ease;
+    transition: 0.3s;
+}
+
+/* HOVER */
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: #89CFF0;
+    color: white;
+}
+
+/* ANIMACIÓN ENTRADA */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESEÑA */
+.resena {
+    max-width: 600px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    animation: aparecer 1.5s ease;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Yo Digit@l</h1>
+
+<!-- 🔥 MENÚ CONECTADO -->
+<nav>
+    <a href="MUSICA VALE.html">Música</a>
+    <a href="series.html">Series</a>
+    <a href="videojuegos.html">Videojuegos</a>
+    <a href="deportes.html">Deportes</a>
+</nav>
+
+<div class="imagen-centro">
+    <img src="https://i.pinimg.com/736x/83/24/4f/83244f7f1a7dd40c4d59a8898fe7932b.jpg">
+</div>
+
+<!-- 🔥 CARDS CLICKEABLES -->
+<div class="secciones">
+    <a href="MUSICA VALE.html" class="card">Música</a>
+    <a href="series.html" class="card">Series</a>
+    <a href="videojuegos.html" class="card">Videojuegos</a>
+    <a href="deportes.html" class="card">Deportes</a>
+</div>
+
+<div class="resena">
+    <h2>Acerca de mi</h2>
+    <p>
+        Yo Digit@l es un espacio donde comparto contenido sobre música, series,
+        videojuegos que nos gustan a muchos adolescentes. Soy Valentina y espero que te guste 💙
+    </p>
+</div>
+<!-- 🎵 MÚSICA DE FONDO -->
+<iframe id="musica"
+    width="0"
+    height="0"
+    src="https://www.youtube.com/embed/tQ0yjYUFKAE?enablejsapi=1&loop=1&playlist=tQ0yjYUFKAE"
+    frameborder="0"
+    allow="autoplay">
+</iframe>
+
+<script>
+let musicaIniciada = false;
+
+document.addEventListener("click", function () {
+    if (!musicaIniciada) {
+        let iframe = document.getElementById("musica");
+        iframe.src += "&autoplay=1";
+        musicaIniciada = true;
+    }
+});
+</script>
+
+</body>
+</html>

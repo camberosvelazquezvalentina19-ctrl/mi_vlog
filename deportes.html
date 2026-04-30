@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Valentina Camberos</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #202124;
+        }
+
+        /* 🔍 Estilo tipo Google */
+        .header {
+            text-align: center;
+            margin-top: 100px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .header h1 {
+            font-size: 50px;
+            font-weight: normal;
+        }
+
+        .buscador {
+            margin-top: 20px;
+        }
+
+        .buscador input {
+            width: 40%;
+            padding: 12px;
+            border-radius: 30px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 16px;
+        }
+
+        /* 📦 Contenedor */
+        .contenedor {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        /* 🧩 Cards */
+        .card {
+            width: 300px;
+            border-radius: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            animation: slideUp 1s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #5f6368;
+        }
+
+        /* 🎬 Modal video */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s;
+        }
+
+        .modal iframe {
+            width: 80%;
+            height: 450px;
+            border-radius: 10px;
+        }
+
+        .cerrar {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* 🎞 Animaciones */
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- 🔍 Encabezado tipo Google -->
+    <div class="header">
+        <h1>Google Sports</h1>
+        <div class="buscador">
+            <input type="text" placeholder="Buscar deporte...">
+        </div>
+    </div>
+
+    <!-- 📦 Contenido -->
+    <div class="contenedor">
+
+        <!-- ⚽ Futbol -->
+        <div class="card">
+            <img src="https://c.files.bbci.co.uk/AC85/production/_104956144_d1dd5012-693d-4e07-8468-de7c724ee192.jpg"
+                 onclick="abrirVideo('https://www.youtube.com/embed/ajAa8lkaxC4')">
+            <h3>Fútbol</h3>
+            <p>El fútbol es un deporte de equipo jugado entre dos conjuntos de 11 jugadores. El objetivo es marcar goles sin usar manos.</p>
+        </div>
+
+        <!-- 🤸 Gimnasia -->
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDDJq6pg1xTfvbvQww2W5IOa-xT-yf1a6k9Q&s"
+                 onclick="abrirVideo('https://www.youtube.com/embed/okuvtGeYVy0')">
+            <h3>Gimnasia</h3>
+            <p>Disciplina que combina fuerza, flexibilidad y coordinación mediante rutinas acrobáticas evaluadas por jueces.</p>
+        </div>
+
+        <!-- 🏐 Volleyball -->
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMzPKanYnDwtnKToeS7YiZ04V9RRdyvAGaoA&s"
+                 onclick="abrirVideo('https://www.youtube.com/embed/hWepcnyhFNw')">
+            <h3>Voleibol</h3>
+            <p>Se juega entre dos equipos de seis jugadores en una cancha de 18 x 9 metros separados por una red.</p>
+        </div>
+
+    </div>
+
+    <!-- 🎬 Modal -->
+    <div class="modal" id="modal">
+        <span class="cerrar" onclick="cerrarVideo()">✖</span>
+        <iframe id="video" src="" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <!-- ⚙️ JS -->
+    <script>
+        function abrirVideo(url) {
+            document.getElementById("modal").style.display = "flex";
+            document.getElementById("video").src = url;
+        }
+
+        function cerrarVideo() {
+            document.getElementById("modal").style.display = "none";
+            document.getElementById("video").src = "";
+        }
+    </script>
+
+</body>
+
+</html>

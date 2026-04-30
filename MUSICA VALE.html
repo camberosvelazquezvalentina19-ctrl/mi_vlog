@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Valentina Camberos</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: white;
+        }
+
+        /* 🔝 NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #000;
+            padding: 15px;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #1DB954;
+        }
+
+        /* 🎬 Animación título */
+        .titulo {
+            margin-top: 100px;
+            text-align: center;
+            font-size: 40px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 🎵 GRID tipo Spotify */
+        .contenedor {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+
+        /* 💿 Tarjetas */
+        .card {
+            background: #181818;
+            border-radius: 15px;
+            padding: 15px;
+            transition: transform 0.3s, background 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: #282828;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* 🔊 Botón play */
+        .play {
+            position: absolute;
+            bottom: 80px;
+            right: 20px;
+            background: #1DB954;
+            border-radius: 50%;
+            padding: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover .play {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .play:hover {
+            background: #1ed760;
+            transform: scale(1.1);
+        }
+
+        /* 📝 Texto */
+        .card h3 {
+            margin: 10px 0 5px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #b3b3b3;
+        }
+
+        /* 🔙 Botón inicio */
+        .inicio {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #1DB954;
+            padding: 12px 18px;
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .inicio:hover {
+            background: #1ed760;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🔝 NAVBAR -->
+    <div class="navbar">
+        <a href="#CosaNuestra">Rauw Alejandro</a>
+        <a href="#Baileinolvidable">Bad Bunny</a>
+        <a href="#Onedirection">One Direction</a>
+    </div>
+
+    <!-- 🎬 TÍTULO -->
+    <div class="titulo">
+        🎧 Mi Spotify Web 🎧
+    </div>
+
+    <!-- 🎵 CONTENIDO -->
+    <div class="contenedor">
+
+        <!-- 💿 CARD 1 -->
+        <div class="card" id="CosaNuestra">
+            <img src="https://m.media-amazon.com/images/M/MV5BYzg3MmI4YWQtMTEyYS00NzhkLWFiZTEtMDU3MzJmYjQ0YzZiXkEyXkFqcGc@._V1_.jpg">
+            <div class="play">▶</div>
+            <h3>Rauw Alejandro</h3>
+            <p>Amor, despecho y nostalgia en una versión moderna inspirada en clásicos.</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/cJIlzctbUi0?si=IWkWGnPjAdJvJqHH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
+        <!-- 💿 CARD 2 -->
+        <div class="card" id="Baileinolvidable">
+            <img src="https://preview.redd.it/rank-them-the-ultimate-bad-bunny-album-ranking-v0-mze03da4fbbe1.jpeg?auto=webp&s=ebaaa784efa13a3fccb205ad9efe48f542f211df">
+            <div class="play">▶</div>
+            <h3>Bad Bunny</h3>
+            <p>Un amor inolvidable contado con ritmo y emoción.</p>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/a1Femq4NPxs?si=oeqpOyUA9r18f6e8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+         </div>
+
+        <!-- 💿 CARD 3 -->
+        <div class="card" id="Onedirection">
+            <img src="https://akamai.sscdn.co/letras/360x360/albuns/3/9/a/f/1718961679402968.jpg">
+            <div class="play">▶</div>
+            <h3>One Direction</h3>
+            <p>Sobre amor propio y belleza interior con un estilo pop icónico.</p>
+       <iframe width="560" height="315" src="https://www.youtube.com/embed/QJO3ROT-A4E?si=XaT5vKS886VfrHN9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+ </div>
+
+    </div>
+
+    <!-- 🔙 BOTÓN INICIO -->
+    <a href="index.html" class="inicio">⬅ Inicio</a>
+
+</body>
+
+</html>
